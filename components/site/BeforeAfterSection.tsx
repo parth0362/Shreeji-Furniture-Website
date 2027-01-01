@@ -89,18 +89,18 @@ export function BeforeAfterSection() {
           />
         </div>
 
-        <span className="pointer-events-none absolute top-4 left-4 z-10 rounded-full bg-[#241C16]/75 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-[#FAF7F2] uppercase backdrop-blur-md sm:top-5 sm:left-5">
+        <span className="liquid-glass-dark pointer-events-none absolute top-4 left-4 z-10 rounded-full border px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-[#FAF7F2] uppercase sm:top-5 sm:left-5">
           Before
         </span>
-        <span className="pointer-events-none absolute top-4 right-4 z-10 rounded-full bg-[#C49E65]/90 px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-[#1C150F] uppercase backdrop-blur-md sm:top-5 sm:right-5">
+        <span className="liquid-brass-btn pointer-events-none absolute top-4 right-4 z-10 rounded-full px-4 py-1.5 text-[10px] font-bold tracking-[0.18em] text-[#1C150F] uppercase sm:top-5 sm:right-5">
           After
         </span>
 
         <div
-          className="pointer-events-none absolute top-0 bottom-0 z-10 w-[2px] bg-[#FAF7F2] shadow-[0_0_12px_rgba(0,0,0,0.35)]"
+          className="pointer-events-none absolute top-0 bottom-0 z-10 w-[2px] bg-[#FAF7F2] shadow-[0_0_16px_rgba(0,0,0,0.4)]"
           style={{ left: `${amount}%` }}
         >
-          <span className="absolute top-1/2 left-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FAF7F2] bg-[#B08D57] text-[#1C150F] shadow-xl sm:h-14 sm:w-14">
+          <span className="liquid-brass-btn absolute top-1/2 left-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FAF7F2] text-[#1C150F] shadow-xl sm:h-14 sm:w-14">
             <MoveHorizontal className="h-5 w-5" aria-hidden="true" />
           </span>
         </div>
@@ -118,7 +118,7 @@ export function BeforeAfterSection() {
 
       <div className="mt-4 flex flex-col items-center justify-between gap-2 text-[12px] text-[#6B5E52] sm:flex-row">
         <span>Drag left or right, or use the Before / After switch</span>
-        <span>Illustrative design concepts · Not completed client project photographs</span>
+        <span>Actual layouts &amp; finishes are tailored to your home and material selection</span>
       </div>
     </section>
   );

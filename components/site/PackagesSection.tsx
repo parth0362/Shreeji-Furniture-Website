@@ -7,8 +7,17 @@ import { PACKAGES, estimateUrl } from "@/app/site-content";
 
 export function PackagesSection() {
   return (
-    <section id="packages" className="bg-[#EFEAE1]/80 py-20 sm:py-24 lg:py-28">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+    <section id="packages" className="relative overflow-hidden bg-[#EFEAE1]/85 py-20 sm:py-24 lg:py-28">
+      {/* Soft subtle ambient brass glow behind packages */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[780px] -translate-x-1/2 rounded-full opacity-35 blur-3xl"
+        style={{
+          background: "radial-gradient(circle, rgba(196,158,101,0.45) 0%, transparent 70%)",
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <SafeReveal className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] font-semibold tracking-[0.22em] text-[#9A7844] uppercase">
             Transparent Starting Ranges
@@ -26,10 +35,10 @@ export function PackagesSection() {
           {PACKAGES.map((pkg) => (
             <div key={pkg.name} data-reveal-item className="h-full">
               <article
-                className={`relative flex h-full flex-col overflow-hidden rounded-[24px] bg-[#FAF7F2] transition-all duration-300 hover:-translate-y-1.5 ${
+                className={`relative flex h-full flex-col overflow-hidden rounded-[24px] transition-all duration-300 hover:-translate-y-1.5 ${
                   pkg.featured
-                    ? "border-2 border-[#241C16] shadow-[0_28px_65px_-28px_rgba(36,28,22,0.4)]"
-                    : "border border-[#DFD6C9] shadow-[0_14px_40px_-28px_rgba(36,28,22,0.22)] hover:border-[#C4A574]"
+                    ? "border-2 border-[#241C16] bg-[#FAF7F2] shadow-[0_32px_70px_-28px_rgba(36,28,22,0.42)]"
+                    : "liquid-glass-light-scrolled border hover:border-[#C4A574]"
                 }`}
               >
                 <div className="relative h-56 overflow-hidden sm:h-60">
@@ -43,11 +52,11 @@ export function PackagesSection() {
                     className="pointer-events-none absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(20,15,11,0.08) 0%, rgba(20,15,11,0.62) 100%)",
+                        "linear-gradient(180deg, rgba(20,15,11,0.08) 0%, rgba(20,15,11,0.65) 100%)",
                     }}
                   />
                   {pkg.badge && (
-                    <span className="absolute top-4 right-4 rounded-full bg-[#C49E65] px-3.5 py-1 text-[10px] font-bold tracking-[0.14em] text-[#1C150F] uppercase shadow-sm">
+                    <span className="liquid-brass-btn absolute top-4 right-4 rounded-full px-3.5 py-1 text-[10px] font-bold tracking-[0.14em] text-[#1C150F] uppercase">
                       {pkg.badge}
                     </span>
                   )}
@@ -60,7 +69,7 @@ export function PackagesSection() {
                   <p className="text-[10.5px] font-semibold tracking-[0.18em] text-[#9A7844] uppercase">
                     Typical Starting Range
                   </p>
-                  <div className="mt-1.5 font-serif text-[42px] leading-none font-medium tracking-[-0.02em] text-[#241C16]">
+                  <div className="mt-1.5 font-serif text-[42px] leading-none font-medium tracking-[-0.02em] text-[#241C16] tabular-nums">
                     ₹{pkg.range}{" "}
                     <span className="font-sans text-[15px] font-medium text-[#6B5E52]">Lakhs</span>
                   </div>
@@ -90,8 +99,8 @@ export function PackagesSection() {
                       href={estimateUrl(pkg.name)}
                       className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-[13.5px] font-semibold transition-all ${
                         pkg.featured
-                          ? "bg-[#241C16] text-[#FAF7F2] hover:bg-[#3A2E25]"
-                          : "border border-[#241C16]/30 bg-white text-[#241C16] hover:border-[#241C16] hover:bg-[#241C16] hover:text-[#FAF7F2]"
+                          ? "liquid-brass-btn text-[#1C150F]"
+                          : "border border-[#241C16]/30 bg-white/80 text-[#241C16] hover:border-[#241C16] hover:bg-[#241C16] hover:text-[#FAF7F2]"
                       }`}
                     >
                       <span>Get {pkg.name} Estimate</span>

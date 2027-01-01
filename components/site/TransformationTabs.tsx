@@ -1,22 +1,62 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ResponsiveImage as Photo } from "@/components/media/ResponsiveImage";
 import { SafeReveal } from "@/components/SafeReveal";
-import { SkeletonImage } from "@/components/site/SkeletonImage";
 import { STORY_CHAPTERS } from "@/app/site-content";
 
+/**
+ * Cinema-smooth 10-stage Transformation Sequence styled in Warm Walnut & Atelier Luxury.
+ * - Persistent layered image stack: outgoing photo remains visible underneath
+ *   while incoming photo crossfades smoothly (750ms) with subtle scale settle.
+ * - Zero unmount flicker, zero skeleton flash between stages.
+ * - Preloads neighboring stages inside the click handler (zero cascading effect renders).
+ */
 export function TransformationTabs() {
   const [stage, setStage] = useState(0);
+  const [loadedStages, setLoadedStages] = useState<Set<number>>(() => new Set([0, 1, 2]));
+  const touchRef = useRef<{ x: number; y: number } | null>(null);
   const total = STORY_CHAPTERS.length;
   const active = STORY_CHAPTERS[stage];
 
-  const prev = () => setStage((s) => (s - 1 + total) % total);
-  const next = () => setStage((s) => (s + 1) % total);
+  const go = (nextIndex: number) => {
+    const normalized = (nextIndex + total) % total;
+    setStage(normalized);
+    setLoadedStages((prev) => {
+      const next = new Set(prev);
+      const neighbors = [
+        (normalized - 1 + total) % total,
+        normalized,
+        (normalized + 1) % total,
+        (normalized + 2) % total,
+      ];
+      let changed = false;
+      neighbors.forEach((idx) => {
+        if (!next.has(idx)) {
+          next.add(idx);
+          changed = true;
+        }
+      });
+      return changed ? next : prev;
+    });
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      go(stage + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      go(stage - 1);
+    }
+  };
 
   return (
     <section
-      className="bg-[#241C16] py-20 text-[#FAF7F2] sm:py-24 lg:py-28"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      className="bg-[#241C16] py-20 text-[#FAF7F2] focus-visible:outline-none sm:py-24 lg:py-28"
       aria-label="From empty home to completed home"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
@@ -32,12 +72,12 @@ export function TransformationTabs() {
           </SafeReveal>
 
           <div className="flex items-center gap-3">
-            <span className="text-[13px] font-medium text-[#D6CBB8]">
+            <span aria-live="polite" className="text-[13px] font-medium text-[#D6CBB8]">
               {String(stage + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
             </span>
             <button
               type="button"
-              onClick={prev}
+              onClick={() => go(stage - 1)}
               aria-label="Previous stage"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 text-[#FAF7F2] transition-colors hover:bg-[#B08D57] hover:text-[#1C150F]"
             >
@@ -45,7 +85,7 @@ export function TransformationTabs() {
             </button>
             <button
               type="button"
-              onClick={next}
+              onClick={() => go(stage + 1)}
               aria-label="Next stage"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 text-[#FAF7F2] transition-colors hover:bg-[#B08D57] hover:text-[#1C150F]"
             >
@@ -54,29 +94,63 @@ export function TransformationTabs() {
           </div>
         </div>
 
-        <div className="relative mt-8 overflow-hidden rounded-[24px] border border-white/12 bg-[#1A140F] shadow-2xl">
+        {/* Persistent layered crossfade stack */}
+        <div
+          onTouchStart={(e) => {
+            touchRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          }}
+          onTouchEnd={(e) => {
+            if (!touchRef.current) return;
+            const dx = e.changedTouches[0].clientX - touchRef.current.x;
+            const dy = e.changedTouches[0].clientY - touchRef.current.y;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+              go(dx < 0 ? stage + 1 : stage - 1);
+            }
+            touchRef.current = null;
+          }}
+          className="relative mt-8 overflow-hidden rounded-[24px] border border-white/12 bg-[#1A140F] shadow-2xl touch-pan-y"
+        >
           <div className="relative aspect-[16/10] w-full sm:aspect-[16/8.2]">
-            <SkeletonImage
-              key={`stage-${stage}`}
-              file={`story-${String(stage + 1).padStart(2, "0")}.webp`}
-              alt={`${active.title} — illustrative stage of an Ahmedabad home interior`}
-              className="h-full w-full object-cover"
-              sizes="(max-width: 760px) 94vw, 88vw"
-            />
+            {STORY_CHAPTERS.map((chapter, index) => {
+              if (!loadedStages.has(index)) return null;
+              const isActive = index === stage;
+              return (
+                <div
+                  key={chapter.title}
+                  aria-hidden={!isActive}
+                  className={`absolute inset-0 will-change-[opacity,transform] transition-[opacity,transform] duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    isActive
+                      ? "z-[2] scale-100 opacity-100"
+                      : "pointer-events-none z-[1] scale-[1.035] opacity-0"
+                  }`}
+                >
+                  <Photo
+                    file={`story-${String(index + 1).padStart(2, "0")}.webp`}
+                    alt={`${chapter.title} — Ahmedabad home interior stage`}
+                    className="h-full w-full object-cover"
+                    eager={index === 0}
+                    sizes="(max-width: 760px) 94vw, 88vw"
+                  />
+                </div>
+              );
+            })}
 
             <div
-              className="pointer-events-none absolute inset-0"
+              className="pointer-events-none absolute inset-0 z-[3]"
               style={{
                 background:
                   "linear-gradient(0deg, rgba(20,15,11,0.88) 0%, rgba(20,15,11,0.12) 48%, rgba(20,15,11,0.2) 100%)",
               }}
             />
 
-            <span className="absolute top-4 right-4 z-10 rounded-full border border-white/20 bg-[#1A140F]/65 px-3 py-1 text-[10px] font-medium tracking-[0.14em] text-[#E5CFA6] uppercase backdrop-blur-md sm:top-6 sm:right-6">
-              Illustrative Stage
+            <span className="pointer-events-none absolute top-4 right-4 z-[4] rounded-full border border-white/20 bg-[#1A140F]/65 px-3 py-1 text-[10px] font-medium tracking-[0.14em] text-[#E5CFA6] uppercase backdrop-blur-md tabular-nums sm:top-6 sm:right-6">
+              Stage {String(stage + 1).padStart(2, "0")} of {String(total).padStart(2, "0")}
             </span>
 
-            <div className="absolute right-5 bottom-5 left-5 z-10 flex items-end gap-4 sm:right-8 sm:bottom-8 sm:left-8 sm:gap-6">
+            <div
+              key={stage}
+              className="absolute right-5 bottom-5 left-5 z-[4] flex items-end gap-4 transition-all duration-500 sm:right-8 sm:bottom-8 sm:left-8 sm:gap-6"
+            >
               <span className="font-serif text-[44px] leading-none font-normal text-[#E5CFA6] sm:text-[64px]">
                 {String(stage + 1).padStart(2, "0")}
               </span>
@@ -91,7 +165,7 @@ export function TransformationTabs() {
 
           <div className="h-1 w-full bg-white/10">
             <div
-              className="h-full bg-[#C49E65] transition-all duration-300"
+              className="h-full bg-[#C49E65] transition-all duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
               style={{ width: `${((stage + 1) / total) * 100}%` }}
             />
           </div>
@@ -110,7 +184,7 @@ export function TransformationTabs() {
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => setStage(index)}
+                onClick={() => go(index)}
                 className={`flex shrink-0 items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-[12.5px] font-medium transition-all ${
                   isSelected
                     ? "border-[#C49E65] bg-[#C49E65] text-[#1C150F]"

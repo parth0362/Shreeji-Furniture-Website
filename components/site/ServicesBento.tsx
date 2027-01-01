@@ -30,30 +30,33 @@ const ICON_MAP = {
 
 export function ServicesBento() {
   return (
-    <section id="services" className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
-      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <section
+      id="services"
+      className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-16 lg:px-10 lg:py-20"
+    >
+      <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
         <SafeReveal>
-          <p className="text-[11px] font-semibold tracking-[0.22em] text-[#9A7844] uppercase">
+          <p className="text-[11px] font-semibold tracking-[0.2em] text-[#9A7844] uppercase">
             Services &amp; Capabilities
           </p>
-          <h2 className="mt-3 font-serif text-[clamp(2.2rem,4vw,3.5rem)] leading-[1.08] font-medium tracking-[-0.02em] text-[#241C16]">
-            Everything under <em className="font-normal italic text-[#8F6D39]">one roof.</em>
+          <h2 className="mt-2 font-serif text-[clamp(2.1rem,3.6vw,3rem)] leading-[1.1] font-normal tracking-[-0.015em] text-[#241C16]">
+            Everything Under One Roof
           </h2>
         </SafeReveal>
-        <p className="max-w-sm text-[15px] leading-relaxed text-[#6B5E52]">
+        <p className="max-w-sm text-[14.5px] leading-relaxed text-[#6B5E52]">
           From custom woodwork to electrical points, ceilings, and final curtains — one coordinated
           team handles every detail.
         </p>
       </div>
 
-      <div data-reveal-group className="mt-10 grid gap-5 md:grid-cols-3">
+      <div data-reveal-group className="mt-8 grid gap-5 md:grid-cols-3">
         {FEATURED_SERVICES.map((service) => (
           <div key={service.name} data-reveal-item data-velocity-tilt>
             <a
               href={whatsappUrl(
                 `Hello Shreeji Furniture, I would like to discuss ${service.name.toLowerCase()} for my home.`
               )}
-              className="group relative block h-[320px] overflow-hidden rounded-[22px] bg-[#241C16] sm:h-[360px]"
+              className="group relative block h-[290px] overflow-hidden rounded-[18px] bg-[#241C16] sm:h-[320px]"
             >
               <Photo
                 file={service.image}
@@ -65,22 +68,24 @@ export function ServicesBento() {
                 className="absolute inset-0 transition-opacity duration-300"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(20,15,11,0.12) 0%, rgba(20,15,11,0.28) 48%, rgba(20,15,11,0.9) 100%)",
+                    "linear-gradient(180deg, rgba(20,15,11,0.42) 0%, rgba(20,15,11,0.12) 45%, rgba(20,15,11,0.86) 100%)",
                 }}
               />
-              <div className="absolute top-5 right-5 left-5 flex items-center justify-between">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#241C16]/55 text-[12px] font-medium text-[#E5CFA6] backdrop-blur-md">
-                  {service.number}
-                </span>
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FAF7F2]/90 text-[#241C16] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </div>
-              <div className="absolute right-6 bottom-6 left-6">
-                <h3 className="font-serif text-[30px] leading-tight font-medium text-[#FAF7F2]">
+              <div className="absolute top-4 right-4 left-5 flex items-center justify-between">
+                <h3 className="font-serif text-[25px] leading-tight font-normal text-[#FAF7F2]">
                   {service.name}
                 </h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-[#E7DFD3]">{service.desc}</p>
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#241C16]/55 text-[11px] font-medium text-[#E5CFA6] backdrop-blur-md">
+                  {service.number}
+                </span>
+              </div>
+              <div className="absolute right-5 bottom-5 left-5 flex items-end justify-between gap-3">
+                <p className="max-w-[260px] text-[13px] leading-relaxed text-[#EAE2D6]">
+                  {service.desc}
+                </p>
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FAF7F2]/90 text-[#241C16] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </span>
               </div>
             </a>
           </div>

@@ -13,6 +13,7 @@ import { ProjectGallery } from "@/components/ProjectGallery";
 import { ProcessAndFaq } from "@/components/site/ProcessAndFaq";
 import { ContactSection } from "@/components/site/ContactSection";
 import { FooterAndBar } from "@/components/site/FooterAndBar";
+import { LuxuryCursor } from "@/components/site/LuxuryCursor";
 import { VideoPlayer } from "@/components/media/VideoPlayer";
 import { SafeReveal } from "@/components/SafeReveal";
 import { videoConfig } from "./media-config";
@@ -62,6 +63,8 @@ export default function Home() {
       </main>
 
       <FooterAndBar />
+      {/* Remove this one line anytime to restore the default OS cursor */}
+      <LuxuryCursor />
     </>
   );
 }

@@ -19,8 +19,8 @@ export function HeritageSection() {
               />
             </div>
 
-            <div className="mt-4 flex items-center gap-4 rounded-2xl border border-[#E3DBD0] bg-white p-4 shadow-sm sm:absolute sm:-right-6 sm:-bottom-6 sm:mt-0 sm:max-w-[260px] sm:p-5 sm:shadow-[0_18px_45px_-20px_rgba(36,28,22,0.3)]">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#241C16] font-serif text-2xl font-medium text-[#E5CFA6]">
+            <div className="liquid-glass-light-scrolled mt-4 flex items-center gap-4 rounded-2xl border p-4 sm:absolute sm:-right-6 sm:-bottom-6 sm:mt-0 sm:max-w-[270px] sm:p-5">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#241C16] font-serif text-2xl font-medium text-[#E5CFA6] tabular-nums shadow-inner">
                 22+
               </div>
               <div>
@@ -71,10 +71,10 @@ export function HeritageSection() {
           <div className="mt-8">
             <a
               href="#services"
-              className="group inline-flex items-center gap-2.5 rounded-full border border-[#241C16]/25 bg-white px-6 py-3 text-[14px] font-medium text-[#241C16] transition-all hover:border-[#241C16] hover:bg-[#241C16] hover:text-[#FAF7F2]"
+              className="liquid-glass-light-scrolled group inline-flex items-center gap-2.5 rounded-full border px-6 py-3 text-[14px] font-medium text-[#241C16] transition-all hover:-translate-y-0.5 hover:border-[#B08D57]"
             >
               <span>Discover our turnkey approach</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-4 w-4 text-[#9A7844] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
         </SafeReveal>
