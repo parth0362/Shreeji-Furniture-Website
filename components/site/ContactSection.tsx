@@ -2,15 +2,18 @@
 
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Check, MapPin, Phone, User } from "lucide-react";
+import { ArrowUpRight, Check, Download, FileText, MapPin, Phone, User } from "lucide-react";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/site/BrandIcons";
 import {
   FACEBOOK_URL,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
+  OWNER_ALIAS,
+  OWNER_NAME,
   PHONE_DISPLAY,
   PHONE_RAW,
   PROPERTY_OPTIONS,
+  VISITING_CARD_PATH,
   whatsappUrl,
 } from "@/app/site-content";
 
@@ -97,7 +100,22 @@ export function ContactSection() {
               visit and help plan a realistic budget.
             </p>
 
-            <div className="mt-8 space-y-4 border-t border-white/12 pt-7">
+            <div className="mt-8 space-y-3.5 border-t border-white/12 pt-7">
+              <div className="liquid-glass-dark flex items-center gap-4 rounded-2xl border p-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#C49E65]/20 text-[#DEC08A]">
+                  <User className="h-4.5 w-4.5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[10.5px] font-medium tracking-[0.18em] text-[#C8BBA9] uppercase">
+                    Founder &amp; Proprietor
+                  </p>
+                  <p className="mt-0.5 text-[16px] font-semibold text-[#FAF7F2]">
+                    {OWNER_NAME}{" "}
+                    <span className="font-normal text-[#DDD3C5]">({OWNER_ALIAS})</span>
+                  </p>
+                </div>
+              </div>
+
               <a
                 href={`tel:+${PHONE_RAW}`}
                 className="liquid-glass-dark group flex items-center gap-4 rounded-2xl border p-4 text-[#FAF7F2] transition-all hover:border-[#DEC08A]/55"
@@ -131,6 +149,32 @@ export function ContactSection() {
                   </p>
                 </div>
               </div>
+
+              <a
+                href={VISITING_CARD_PATH}
+                download="Shreeji-Furniture-Visiting-Card.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="liquid-glass-dark group flex items-center justify-between gap-4 rounded-2xl border p-4 text-[#FAF7F2] transition-all hover:border-[#DEC08A]/55"
+              >
+                <div className="flex items-center gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#C49E65]/20 text-[#DEC08A]">
+                    <FileText className="h-4.5 w-4.5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-[10.5px] font-medium tracking-[0.18em] text-[#C8BBA9] uppercase">
+                      Visiting Card PDF
+                    </p>
+                    <p className="mt-0.5 text-[14px] font-medium text-[#E7D0A4] underline decoration-[#E7D0A4]/50 underline-offset-4 transition-colors group-hover:text-[#FAF7F2]">
+                      Download Official Card
+                    </p>
+                  </div>
+                </div>
+                <Download
+                  className="h-4.5 w-4.5 shrink-0 text-[#DEC08A] transition-transform group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
             </div>
           </div>
 

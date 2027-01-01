@@ -77,6 +77,10 @@ const schema = {
   description:
     "Furniture & Interior Contractor providing complete home furniture and turnkey interior solutions, with 22+ years of experience.",
   url: origin,
+  founder: {
+    "@type": "Person",
+    name: "Nilesh Panchal (Narayanbhai)",
+  },
   logo: `${origin}/icon-512.png`,
   image: ogImageUrl,
   telephone: "+91-98247-34090",

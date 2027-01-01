@@ -49,9 +49,10 @@ export function HeritageSection() {
           </p>
 
           <p className="mt-4 text-[15px] leading-[1.8] text-[#6B5E52]">
-            Based in Ranip, Ahmedabad, Gujarat, Shreeji Furniture brings over 22 years of hands-on
-            woodworking and interior execution to every home — with personal involvement, clear
-            guidance on materials, and genuine care in every corner.
+            Based in Ranip, Ahmedabad, Gujarat, Shreeji Furniture — led personally by{" "}
+            <span className="font-semibold text-[#241C16]">Nilesh Panchal (Narayanbhai)</span> —
+            brings over 22 years of hands-on woodworking and interior execution to every home, with
+            clear guidance on materials and genuine care in every corner.
           </p>
 
           <div className="mt-7 grid grid-cols-1 gap-3 border-t border-[#E3DBD0] pt-6 sm:grid-cols-2">

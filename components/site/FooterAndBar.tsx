@@ -8,6 +8,7 @@ import {
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
   NAV_LINKS,
+  OWNER_DISPLAY,
   PHONE_DISPLAY,
   PHONE_RAW,
   whatsappUrl,
@@ -82,6 +83,10 @@ export function FooterAndBar() {
               <p className="mt-5 max-w-sm text-[14px] leading-[1.8] text-[#C8BBA9]">
                 Furniture &amp; turnkey interior contractor with 22+ years of hands-on
                 craftsmanship across Ahmedabad homes.
+              </p>
+
+              <p className="mt-3 text-[13px] font-medium text-[#E7D0A4]">
+                Proprietor: {OWNER_DISPLAY}
               </p>
 
               <div className="mt-5 flex items-start gap-2.5 text-[13.5px] text-[#DDD3C5]">

@@ -1,3 +1,7 @@
+export const OWNER_NAME = "Nilesh Panchal";
+export const OWNER_ALIAS = "Narayanbhai";
+export const OWNER_DISPLAY = "Nilesh Panchal (Narayanbhai)";
+export const VISITING_CARD_PATH = "/Shreeji-Furniture-Visiting-Card.pdf";
 export const PHONE_RAW = "919824734090";
 export const PHONE_DISPLAY = "+91 98247 34090";
 export const INSTAGRAM_URL = "https://www.instagram.com/shreejifurniture_ahmedabad/";
