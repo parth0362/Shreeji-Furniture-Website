@@ -166,16 +166,16 @@ export const SUPPORT_SERVICES = [
 ] as const;
 
 export const STORY_CHAPTERS = [
-  { title: "Empty home", copy: "A blank canvas. A world of possibilities." },
-  { title: "Planning", copy: "Every measurement. Every material. One considered plan." },
-  { title: "Furniture", copy: "Custom furniture makes the most of every corner." },
-  { title: "Kitchen", copy: "A kitchen designed around everyday Indian living." },
-  { title: "Electrical", copy: "Practical electrical points, planned from the start." },
-  { title: "Lighting", copy: "Layered warm light brings depth to every room." },
-  { title: "Ceiling", copy: "A finished ceiling quietly ties the space together." },
-  { title: "Curtains", copy: "Soft textures, privacy, and beautiful natural light." },
-  { title: "Accessories", copy: "The small details that make a home feel yours." },
-  { title: "Completed home", copy: "You bring the vision. We bring it all home." },
+  { title: "Empty home", short: "Empty", copy: "A blank canvas. A world of possibilities." },
+  { title: "Planning", short: "Planning", copy: "Every measurement. Every material. One considered plan." },
+  { title: "Furniture", short: "Furniture", copy: "Custom furniture makes the most of every corner." },
+  { title: "Kitchen", short: "Kitchen", copy: "A kitchen designed around everyday Indian living." },
+  { title: "Electrical", short: "Electrical", copy: "Practical electrical points, planned from the start." },
+  { title: "Lighting", short: "Lighting", copy: "Layered warm light brings depth to every room." },
+  { title: "Ceiling", short: "Ceiling", copy: "A finished ceiling quietly ties the space together." },
+  { title: "Curtains", short: "Curtains", copy: "Soft textures, privacy, and beautiful natural light." },
+  { title: "Accessories", short: "Details", copy: "The small details that make a home feel yours." },
+  { title: "Completed home", short: "Complete", copy: "You bring the vision. We bring it all home." },
 ] as const;
 
 export const PROCESS_PHASES = [
